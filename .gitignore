@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.joblib
+*.pkl
+profile_*/
+pending_email_reports/
+oa_research_cache.json
+*.log
+.DS_Store

@@ -1,0 +1,57 @@
+OA RISK MODEL — SYNTHETIC DATA TEST
+================================================
+
+Model: Random Forest Classifier
+Training rows: 420
+Validation rows: 90
+Test rows: 90
+
+Train: accuracy=0.9976, balanced_accuracy=0.9987
+Validation: accuracy=0.9333, balanced_accuracy=0.8613
+Test: accuracy=0.8556, balanced_accuracy=0.7609
+
+Test weighted OVR ROC-AUC: 0.9642
+
+Test confusion matrix (rows=true, cols=predicted; Low, Moderate, High):
+[[60  4  0]
+ [ 5  6  3]
+ [ 0  1 11]]
+
+Classification report:
+              precision    recall  f1-score   support
+
+         Low     0.9231    0.9375    0.9302        64
+    Moderate     0.5455    0.4286    0.4800        14
+        High     0.7857    0.9167    0.8462        12
+
+    accuracy                         0.8556        90
+   macro avg     0.7514    0.7609    0.7521        90
+weighted avg     0.8460    0.8556    0.8490        90
+
+Top feature importances:
+num__x3: 0.16182
+num__x7: 0.14646
+num__x5: 0.11441
+num__x0: 0.07914
+num__x10: 0.06985
+num__x8: 0.06828
+num__x15: 0.06634
+num__x6: 0.04407
+num__x4: 0.04402
+num__x17: 0.04268
+num__x13: 0.04152
+num__x16: 0.02460
+num__x2: 0.02322
+num__x11: 0.02202
+num__x12: 0.02168
+
+INTERPRETATION
+--------------
+This is a prototype Random Forest classifier trained and tested on the supplied
+synthetic dataset. The test accuracy is NOT a clinical accuracy estimate.
+
+Important:
+- Replace synthetic rows with real, synchronized measurements.
+- Obtain an appropriate clinical reference/ground-truth label.
+- Keep patient identifiers out of the model features.
+- Validate on a held-out real-world cohort before any healthcare deployment.
